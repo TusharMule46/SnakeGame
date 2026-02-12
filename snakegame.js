@@ -11,7 +11,9 @@ const timeElement=document.querySelector("#time")
 const blockHeight = 50;
 const blockWidth = 50;
 
-let highscore=localStorage.getItem("highscore");
+let highscore = Number(localStorage.getItem("highscore")) || 0;
+highScoreElement.innerText = highscore;
+
 let score=0
 let time=`00-00`
 let seconds = 0;
@@ -156,20 +158,16 @@ startButton.addEventListener("click", () => {
 
 // for restarting the game
 gameRestart.addEventListener("click",()=>{
-   
+   clearInterval(intervalID);
+
     blocks[`${food.x}-${food.y}`].classList.remove("food")
 
     snake.forEach(segment=>{
         blocks[`${segment.x}-${segment.y}`].classList.remove("fill")
     })
 
-     highscore=score;
-    highScoreElement.innerText=score;
      score = 0;
     scoreElement.innerText = score;
-    
-   
-   
     modal.style.display = "none";
     gameStarted = true;
 
